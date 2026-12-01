@@ -1,0 +1,76 @@
+{
+  "salt": "chatproto-ext-v1",
+  "algorithm": "HEX( SHA-256( UTF8(salt) || 0x00 || UTF8(name) || 0x00 || UTF8(JCS(schema)) ) )",
+  "notes": [
+    "JCS = RFC 8785 JSON Canonicalization Scheme.",
+    "All implementations MUST reproduce `canonical` from `schema` and then reproduce `hash`.",
+    "A vector is satisfied only if both canonical and hash match exactly (lowercase hex)."
+  ],
+  "vectors": [
+    {
+      "id": "ext-001",
+      "name": "acme/poll",
+      "x-root": "text",
+      "schema": {
+        "type": "object",
+        "x-root": "text",
+        "properties": {
+          "text": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["text", "options"]
+      },
+      "canonical": "{\"properties\":{\"options\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"text\":{\"type\":\"string\"}},\"required\":[\"text\",\"options\"],\"type\":\"object\",\"x-root\":\"text\"}",
+      "hash": "9fe1008fdc1dd0a38c5d213117bd81e6a4269e66bb76e1dfabf32e4b9b682939"
+    },
+    {
+      "id": "ext-002",
+      "name": "acme/location",
+      "x-root": "text",
+      "schema": {
+        "type": "object",
+        "x-root": "text",
+        "properties": {
+          "text": { "type": "string" },
+          "lat": { "type": "string" },
+          "lon": { "type": "string" }
+        },
+        "required": ["text", "lat", "lon"]
+      },
+      "canonical": "{\"properties\":{\"lat\":{\"type\":\"string\"},\"lon\":{\"type\":\"string\"},\"text\":{\"type\":\"string\"}},\"required\":[\"text\",\"lat\",\"lon\"],\"type\":\"object\",\"x-root\":\"text\"}",
+      "hash": "dd0984b804ca1b17b844ae6dd9fb7aec53b844be4132b4a5c521ca39ab5c4830"
+    },
+    {
+      "id": "ext-003",
+      "name": "org.example/sticker",
+      "x-root": "image",
+      "schema": {
+        "type": "object",
+        "x-root": "image",
+        "properties": {
+          "url": { "type": "string" },
+          "data": { "type": "object" },
+          "width": { "type": "integer" },
+          "height": { "type": "integer" }
+        },
+        "required": ["url"]
+      },
+      "canonical": "{\"properties\":{\"data\":{\"type\":\"object\"},\"height\":{\"type\":\"integer\"},\"url\":{\"type\":\"string\"},\"width\":{\"type\":\"integer\"}},\"required\":[\"url\"],\"type\":\"object\",\"x-root\":\"image\"}",
+      "hash": "1636a0b8f6c0500080c89768c06310bf6ef170b99864d8d1743aed5e4fac1c2b"
+    },
+    {
+      "id": "ext-neg-001",
+      "note": "与 ext-001 同名但 schema 不同，哈希 MUST 不同",
+      "name": "acme/poll",
+      "x-root": "text",
+      "schema": {
+        "type": "object",
+        "x-root": "text",
+        "properties": { "text": { "type": "string" } },
+        "required": ["text"]
+      },
+      "canonical": "{\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"],\"type\":\"object\",\"x-root\":\"text\"}",
+      "hash": "baa97b79f5edb32a2b673bebd03cfe845262fc64348031a8319a1f424ef34115"
+    }
+  ]
+}

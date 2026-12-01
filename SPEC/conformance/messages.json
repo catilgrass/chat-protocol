@@ -1,0 +1,90 @@
+{
+  "notes": [
+    "每条 message 都必须是合法信封（03-message-model.md）。",
+    "expect.root 必须是五种根之一。",
+    "expect.degrade 指出：接收方不支持 type（或 type_hash 不匹配）时应能按 root 解析出这些字段。",
+    "expect.ephemeral / expect.seq_required 描述排序与持久化要求。"
+  ],
+  "vectors": [
+    {
+      "id": "msg-text",
+      "message": {
+        "v": 1, "kind": "message", "conv": "c_1", "id": "01J000000000000000000000T1",
+        "from": "u_1", "ts": 1730000000000, "seq": 1,
+        "type": "text", "root": "text", "type_hash": null,
+        "body": { "text": "hello", "lang": "en" },
+        "ephemeral": false, "enc": null
+      },
+      "expect": { "root": "text", "renders_as": "text", "degrade": ["text"], "seq_required": true }
+    },
+    {
+      "id": "msg-image-inline",
+      "message": {
+        "v": 1, "kind": "message", "conv": "c_1", "id": "01J000000000000000000000I1",
+        "from": "u_1", "ts": 1730000000100, "seq": 2,
+        "type": "image", "root": "image", "type_hash": null,
+        "body": { "data": { "base64": "iVBORw0KGgo=", "mime": "image/png" }, "width": 1, "height": 1, "alt": "pixel" },
+        "ephemeral": false, "enc": null
+      },
+      "expect": { "root": "image", "renders_as": "image", "degrade": ["data"], "seq_required": true }
+    },
+    {
+      "id": "msg-video-degrades-to-address",
+      "message": {
+        "v": 1, "kind": "message", "conv": "c_1", "id": "01J000000000000000000000V1",
+        "from": "u_1", "ts": 1730000000200, "seq": 3,
+        "type": "video", "root": "address", "type_hash": null,
+        "body": {
+          "url": "https://cdn.example/v/a.mp4", "title": "示例视频",
+          "mime": "video/mp4", "width": 1920, "height": 1080, "duration_ms": 12300
+        },
+        "ephemeral": false, "enc": null
+      },
+      "expect": { "root": "address", "renders_as": "video", "degrade": ["url", "title"], "seq_required": true }
+    },
+    {
+      "id": "msg-extension-poll",
+      "message": {
+        "v": 1, "kind": "message", "conv": "c_1", "id": "01J000000000000000000000P1",
+        "from": "u_1", "ts": 1730000000300, "seq": 4,
+        "type": "acme/poll", "root": "text", "type_hash": "9fe1008fdc1dd0a38c5d213117bd81e6a4269e66bb76e1dfabf32e4b9b682939",
+        "body": { "text": "午饭吃什么", "options": ["面", "饭"] },
+        "ephemeral": false, "enc": null
+      },
+      "expect": { "root": "text", "renders_as": "acme/poll", "degrade": ["text"], "seq_required": true }
+    },
+    {
+      "id": "msg-control-recall",
+      "message": {
+        "v": 1, "kind": "message", "conv": "c_1", "id": "01J000000000000000000000R1",
+        "from": "u_1", "ts": 1730000000400, "seq": 5,
+        "type": "control", "root": "control", "type_hash": null,
+        "body": { "op": "recall", "target": "01J000000000000000000000T1" },
+        "ephemeral": false, "enc": null
+      },
+      "expect": { "root": "control", "op": "recall", "seq_required": true }
+    },
+    {
+      "id": "msg-control-read-aggregate",
+      "message": {
+        "v": 1, "kind": "message", "conv": "c_1", "id": "01J000000000000000000000RD",
+        "from": "u_2", "ts": 1730000000500, "seq": null,
+        "type": "control", "root": "control", "type_hash": null,
+        "body": { "op": "read", "up_to_seq": 4, "aggregate": { "readers": 7, "participants": 12 } },
+        "ephemeral": false, "enc": null
+      },
+      "expect": { "root": "control", "op": "read", "seq_required": false }
+    },
+    {
+      "id": "msg-control-typing",
+      "message": {
+        "v": 1, "kind": "message", "conv": "c_1", "id": "01J000000000000000000000TY",
+        "from": "u_2", "ts": 1730000000600, "seq": null,
+        "type": "control", "root": "control", "type_hash": null,
+        "body": { "op": "typing", "state": "start" },
+        "ephemeral": true, "enc": null
+      },
+      "expect": { "root": "control", "op": "typing", "seq_required": false, "ephemeral": true }
+    }
+  ]
+}
