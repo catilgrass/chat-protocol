@@ -83,7 +83,8 @@ sequenceDiagram
   "v": 1,
   "kind": "hello",
   "client": { "name": "demo-web", "version": "0.1.0" },
-  "capabilities": {/* 见 07-capabilities.md */}
+  "capabilities": {/* 见 07-capabilities.md */},
+  "auth": {/* 身份认证，见 11-identity.md */}
 }
 ```
 
@@ -94,7 +95,7 @@ sequenceDiagram
   "kind": "welcome",
   "peer": "srv-a",
   "session": "s_9f2c",
-  "user": { "id": "u_42" },
+  "actor": "ad1_9f3c...",
   "capabilities": {/* 服务端能力 + 生效交集 */},
   "limits": { "max_frame_bytes": 16777216, "max_body_bytes": 65536 }
 }

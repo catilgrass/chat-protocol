@@ -32,6 +32,7 @@ ChatProtocol 是一套语言无关、传输无关的聊天语义协议，用于�
 | [08-binding-tcp.md](./08-binding-tcp.md)         | 裸 TCP 规范绑定                           | 草案 |
 | [09-binding-ws-http.md](./09-binding-ws-http.md) | WebSocket / HTTP 兼容绑定                 | 草案 |
 | [10-security.md](./10-security.md)               | 机密性、E2EE 信封、ML-KEM 路线            | 草案 |
+| [11-identity.md](./11-identity.md)               | 身份=公钥、认证、设备证书、展示元数据     | 草案 |
 | [conformance/](./conformance/README.md)          | 一致性测试向量                            | 草案 |
 
 ## 设计原则

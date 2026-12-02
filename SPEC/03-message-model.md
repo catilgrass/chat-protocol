@@ -27,24 +27,25 @@
 
 ## 3.2 字段
 
-| 字段        | 必填     | 说明                                                       |
-| ----------- | -------- | ---------------------------------------------------------- |
-| `v`         | 是       | 协议主版本                                                 |
-| `kind`      | 是       | 固定 `"message"`                                           |
-| `peer`      | 否       | 所属 peer；单 peer 客户端可省略，多 peer 前端 SHOULD 携带  |
-| `conv`      | 是       | 会话标识，peer 内唯一，对协议不透明                        |
-| `id`        | 是       | 消息全局标识，由发送方生成，见 3.3                         |
-| `from`      | 是       | 发送者 actor id                                            |
-| `ts`        | 是       | 发送方时间戳，毫秒 Unix 时间                               |
-| `seq`       | 服务端   | 服务端为该 conv 分配的单调序号，见 3.4                     |
-| `type`      | 是       | 类型名。根类型名或 `namespace/name` 扩展类型名             |
-| `root`      | 是       | 降级目标根类型：`text`/`address`/`image`/`voice`/`control` |
-| `type_hash` | 扩展必填 | 扩展类型哈希；根类型与标准类型为 `null`                    |
-| `body`      | 是       | 类型定义的 body                                            |
-| `reply_to`  | 否       | 被引用消息的 `id`                                          |
-| `mentions`  | 否       | 被提及的 actor id 列表（群聊）                             |
-| `ephemeral` | 否       | 为 `true` 时不分配 `seq`、不持久化、不进入历史             |
-| `enc`       | 否       | E2EE 信封；见 [10-security.md](./10-security.md)           |
+| 字段          | 必填     | 说明                                                               |
+| ------------- | -------- | ------------------------------------------------------------------ |
+| `v`           | 是       | 协议主版本                                                         |
+| `kind`        | 是       | 固定 `"message"`                                                   |
+| `peer`        | 否       | 所属 peer；单 peer 客户端可省略，多 peer 前端 SHOULD 携带          |
+| `conv`        | 是       | 会话标识，peer 内唯一，对协议不透明                                |
+| `id`          | 是       | 消息全局标识，由发送方生成，见 3.3                                 |
+| `from`        | 是       | 发送者 `actor`（身份公钥指纹，见 [11-identity](./11-identity.md)） |
+| `from_device` | 否       | 发送设备 id，多设备归因                                            |
+| `ts`          | 是       | 发送方时间戳，毫秒 Unix 时间                                       |
+| `seq`         | 服务端   | 服务端为该 conv 分配的单调序号，见 3.4                             |
+| `type`        | 是       | 类型名。根类型名或 `namespace/name` 扩展类型名                     |
+| `root`        | 是       | 降级目标根类型：`text`/`address`/`image`/`voice`/`control`         |
+| `type_hash`   | 扩展必填 | 扩展类型哈希；根类型与标准类型为 `null`                            |
+| `body`        | 是       | 类型定义的 body                                                    |
+| `reply_to`    | 否       | 被引用消息的 `id`                                                  |
+| `mentions`    | 否       | 被提及的 actor id 列表（群聊）                                     |
+| `ephemeral`   | 否       | 为 `true` 时不分配 `seq`、不持久化、不进入历史                     |
+| `enc`         | 否       | E2EE 信封；见 [10-security.md](./10-security.md)                   |
 
 约束：
 
