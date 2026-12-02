@@ -122,21 +122,50 @@
 
 ## 11.5 展示元数据（与服务器协商）
 
-绝对名称不可变，但**展示层是协商出来的**：
+绝对名称不可变，但展示层是协商出来的。资料是一个**带命名空间的键值映射**（`metadata`）：
 
 ```json
 {
   "actor": "ad1_9f3c...",
-  "display_name": "Alice",
-  "avatar": { "type": "image", "body": { "url": "https://.../a.png" } },
-  "bio": "在写聊天协议",
-  "status": "online"
+  "metadata": {
+    "identity.nickname": "Alice",
+    "identity.avatar": {
+      "type": "image",
+      "body": { "url": "https://.../a.png" }
+    },
+    "identity.bio": "在写聊天协议",
+    "identity.status": "online",
+    "contact.phone_numbers": ["+8613800000000"],
+    "contact.emails": ["alice@example.com"],
+    "contact.websites": ["https://alice.example"],
+    "timezone": "Asia/Shanghai"
+  }
 }
 ```
 
-- `display_name`、`avatar`、`bio` 等由持有者与服务器协商；服务器 MAY 审核、限制或改写，MAY 拒绝。
+### 推荐键
+
+下列键为规范推荐的标准键；服务器与客户端 SHOULD 识别它们，但均为可选。
+
+| 键                      | 类型     | 说明                                             |
+| ----------------------- | -------- | ------------------------------------------------ |
+| `identity.nickname`     | string   | 昵称，展示用，不唯一                             |
+| `identity.avatar`       | image    | 头像，复用 `image` 根类型（`url` 或内联 `data`） |
+| `identity.bio`          | string   | 简介 / 个性签名                                  |
+| `identity.status`       | string   | 状态文本（在线、忙、自定义）                     |
+| `contact.phone_numbers` | string[] | 电话号码，建议 E.164 格式                        |
+| `contact.emails`        | string[] | 邮箱地址                                         |
+| `contact.websites`      | string[] | 个人网站，绝对 HTTP(S) URL                       |
+| `timezone`              | string   | IANA 时区名，如 `Asia/Shanghai`                  |
+
+### 规则
+
+- 键为点分命名空间，每段 SHOULD 为小写字母/数字/下划线。
+- 未列出的键 MAY 使用；第三方扩展 SHOULD 使用自有命名空间前缀（如 `acme.foo`）。
+- 接收方 MUST 保留不认识的键，MAY 忽略其显示。
+- 只有持有者本人可写；服务器 MAY 过滤、改写或拒绝。
+- `contact.*` 属敏感信息，服务器 MAY 仅对特定关系可见或完全隐藏；可见性策略由后端决定。
 - 资料是 **peer 内**的，不同 peer 可有不同昵称/头像。
-- 头像直接复用 `image` 根类型（`url` 或内联 `data` 均可），不另造类型。
 - 更新资料走 `control` 操作（建议 `profile.update`，是否标准由后续版本决定）。
 - **昵称不唯一、可重复**：UI MUST 以 `actor` 指纹（或其派生短码）作为真实身份锚点，避免重名冒充。
 
