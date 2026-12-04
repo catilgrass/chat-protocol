@@ -1,0 +1,85 @@
+{
+  "notes": [
+    "Ground truth generated with an independent ES6/JSON.stringify oracle (Node.js).",
+    "numbers: canonical is exactly what RFC 8785 requires for that IEEE-754 double.",
+    "strings: canonical is the ECMAScript JSON.stringify escaping JCS mandates.",
+    "objects: canonical exercises UTF-16 code-unit key ordering."
+  ],
+  "numbers": [
+    { "value": 0, "canonical": "0" },
+    { "value": -0.0, "canonical": "0" },
+    { "value": 1, "canonical": "1" },
+    { "value": -1, "canonical": "-1" },
+    { "value": 1.5, "canonical": "1.5" },
+    { "value": -1.5, "canonical": "-1.5" },
+    { "value": 0.1, "canonical": "0.1" },
+    { "value": 0.2, "canonical": "0.2" },
+    { "value": 0.30000000000000004, "canonical": "0.30000000000000004" },
+    { "value": 1e21, "canonical": "1e+21" },
+    { "value": 1e20, "canonical": "100000000000000000000" },
+    { "value": 1e-7, "canonical": "1e-7" },
+    { "value": 1e-6, "canonical": "0.000001" },
+    { "value": 1e-5, "canonical": "0.00001" },
+    { "value": 1.2345678901234568e18, "canonical": "1234567890123456800" },
+    { "value": 9007199254740992, "canonical": "9007199254740992" },
+    { "value": 5e-324, "canonical": "5e-324" },
+    { "value": 1.7976931348623157e308, "canonical": "1.7976931348623157e+308" },
+    { "value": 1234567890.123, "canonical": "1234567890.123" },
+    { "value": -1e-7, "canonical": "-1e-7" },
+    { "value": 100, "canonical": "100" },
+    { "value": 255, "canonical": "255" },
+    { "value": 65535, "canonical": "65535" },
+    { "value": 4294967296, "canonical": "4294967296" },
+    { "value": 2.2250738585072014e-308, "canonical": "2.2250738585072014e-308" },
+    { "value": 0.5, "canonical": "0.5" },
+    { "value": 0.3333333333333333, "canonical": "0.3333333333333333" },
+    { "value": 1e-10, "canonical": "1e-10" },
+    { "value": 1e10, "canonical": "10000000000" },
+    { "value": -1234567890.5, "canonical": "-1234567890.5" }
+  ],
+  "strings": [
+    { "input": "", "canonical": "\"\"" },
+    { "input": "a", "canonical": "\"a\"" },
+    { "input": "abc", "canonical": "\"abc\"" },
+    { "input": "a\"b", "canonical": "\"a\\\"b\"" },
+    { "input": "a\\b", "canonical": "\"a\\\\b\"" },
+    { "input": "tab\tnl\ncr\rbs\bff\f", "canonical": "\"tab\\tnl\\ncr\\rbs\\bff\\f\"" },
+    { "input": "\u0000", "canonical": "\"\\u0000\"" },
+    { "input": "\u001f", "canonical": "\"\\u001f\"" },
+    { "input": "\u007f", "canonical": "\"\u007f\"" },
+    { "input": "\u00e9", "canonical": "\"\u00e9\"" },
+    { "input": "\u4f60\u597d", "canonical": "\"\u4f60\u597d\"" },
+    { "input": "\ud83d\ude00", "canonical": "\"\ud83d\ude00\"" },
+    { "input": "emoji \ud83d\ude00 end", "canonical": "\"emoji \ud83d\ude00 end\"" },
+    { "input": "line\u2028sep", "canonical": "\"line\u2028sep\"" },
+    { "input": "slash/a", "canonical": "\"slash/a\"" },
+    { "input": "ctrl \u0001\u0002", "canonical": "\"ctrl \\u0001\\u0002\"" },
+    { "input": "quote'", "canonical": "\"quote'\"" },
+    { "input": "<>&", "canonical": "\"<>&\"" }
+  ],
+  "objects": [
+    {
+      "id": "key-order-utf16",
+      "value": { "b": 1, "a": 2, "A": 3, "": 4, "aa": 5, "\u00e9": 6, "z": 7, "0": 8, "_": 9, "-": 10, "\u4f60": 11 },
+      "canonical": "{\"\":4,\"-\":10,\"0\":8,\"A\":3,\"_\":9,\"a\":2,\"aa\":5,\"b\":1,\"z\":7,\"\u00e9\":6,\"\u4f60\":11}"
+    },
+    {
+      "id": "nested-sort",
+      "value": { "z": [ { "b": 1, "a": [ true, false, null, 1.5 ] } ], "a": { "c": {}, "b": [] } },
+      "canonical": "{\"a\":{\"b\":[],\"c\":{}},\"z\":[{\"a\":[true,false,null,1.5],\"b\":1}]}"
+    },
+    {
+      "id": "spec-poll-schema",
+      "value": {
+        "type": "object",
+        "x-root": "text",
+        "properties": {
+          "text": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["text", "options"]
+      },
+      "canonical": "{\"properties\":{\"options\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"text\":{\"type\":\"string\"}},\"required\":[\"text\",\"options\"],\"type\":\"object\",\"x-root\":\"text\"}"
+    }
+  ]
+}

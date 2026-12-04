@@ -1,0 +1,22 @@
+# Normalize line endings in the repository; check out using the platform convention.
+* text=auto
+
+# Windows batch files must be CRLF or cmd.exe mis-parses them.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# PowerShell scripts are consumed on Windows.
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+
+# Source and data: normalize in the repository, check out per platform.
+*.cs text
+*.csproj text
+*.json text
+*.md text
+*.txt text
+
+# Binary artifacts, if ever committed.
+*.png binary
+*.exe binary
+*.nupkg binary

@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+dist/
+dist-*/
+publish/
+
+# Generated offline build inputs (regenerate with build/publish-single-exe.ps1 -Offline)
+localpkgs/
+.nuget/
+_shim/
+
+# Scratch
+_verify/
+_probe*/
+_reference/
+*.user
+*.suo
+.vs/
+
+# Runtime state written by examples
+id-*.json
+chatproto-identity.json

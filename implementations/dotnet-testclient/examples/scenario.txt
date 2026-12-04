@@ -1,0 +1,20 @@
+# Example ChatProtocol client scenario.
+#   chatproto connect tcp://127.0.0.1:7480 -c general --script examples/scenario.txt
+# Each non-comment line is one REPL command; blank lines and '#' are ignored.
+# Anything not starting with '/' is sent as a text message.
+
+/text hello from a scripted session
+/text 你好，这是中文消息
+/address https://example.com/article article title
+/image https://cdn.example/i/cat.webp a cat
+/voice https://cdn.example/v/hello.m4a 4200 this is the transcript
+/file https://cdn.example/f/report.pdf report.pdf
+/video https://cdn.example/v/demo.mp4 demo video
+
+/ext acme/poll poll-schema.json {"text":"lunch?","options":["noodles","rice"]}
+
+/typing start
+/read
+/ping
+/history 0 50
+/status

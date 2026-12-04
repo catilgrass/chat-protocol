@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "x-root": "text",
+  "properties": {
+    "text": { "type": "string" },
+    "options": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["text", "options"]
+}
