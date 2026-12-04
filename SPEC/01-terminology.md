@@ -42,3 +42,21 @@
 
 - **JCS**
   RFC 8785 JSON 规范化（JSON Canonicalization Scheme），用于扩展类型哈希与签名。
+
+- **Account / 身份**
+  一个公钥身份，绝对名称为其公钥指纹 `actor`。见 [11-identity.md](./11-identity.md)。
+
+- **Agent（本地代理）**
+  客户端侧常驻进程，持有身份、密钥、个人数据与连接状态；多个客户端通过本地绑定共享。见 [12-local-agent.md](./12-local-agent.md)。
+
+- **Tenant（租户）**
+  接入 Agent 的一个客户端应用实例。多个 tenant 可共享一条管道；一个 tenant 可被授权访问多个 account。
+
+- **Grant（授权）**
+  `tenant → account` 的访问许可，带作用域（`read`/`send`/`control`/`manage`）。
+
+- **Local binding（本地绑定）**
+  Agent 暴露给 tenant 的 IPC 承载（管道 / Unix 套接字）；帧与网络绑定一致。
+
+- **Embedding（嵌入）**
+  把服务端库链接进宿主进程、以内存调用代替 IPC 的方式。见 [12](./12-local-agent.md)。

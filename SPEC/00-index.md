@@ -20,20 +20,21 @@ ChatProtocol 是一套语言无关、传输无关的聊天语义协议，用于�
 
 ## 文档
 
-| 文档                                             | 内容                                      | 状态 |
-| ------------------------------------------------ | ----------------------------------------- | ---- |
-| [01-terminology.md](./01-terminology.md)         | 术语定义                                  | 草案 |
-| [02-architecture.md](./02-architecture.md)       | 分层、peer、帧格式、连接生命周期          | 草案 |
-| [03-message-model.md](./03-message-model.md)     | 消息信封、ID、序号、幂等、生命周期        | 草案 |
-| [04-content-types.md](./04-content-types.md)     | 内容根类型、标准派生类型、降级规则        | 草案 |
-| [05-control.md](./05-control.md)                 | `control` 根、标准控制操作、瞬时/状态语义 | 草案 |
-| [06-extension-types.md](./06-extension-types.md) | 扩展类型命名空间、JSON Schema、哈希计算   | 草案 |
-| [07-capabilities.md](./07-capabilities.md)       | 握手中的能力协商、非对称能力、群聊能力    | 草案 |
-| [08-binding-tcp.md](./08-binding-tcp.md)         | 裸 TCP 规范绑定                           | 草案 |
-| [09-binding-ws-http.md](./09-binding-ws-http.md) | WebSocket / HTTP 兼容绑定                 | 草案 |
-| [10-security.md](./10-security.md)               | 机密性、E2EE 信封、ML-KEM 路线            | 草案 |
-| [11-identity.md](./11-identity.md)               | 身份=公钥、认证、设备证书、展示元数据     | 草案 |
-| [conformance/](./conformance/README.md)          | 一致性测试向量                            | 草案 |
+| 文档                                             | 内容                                         | 状态 |
+| ------------------------------------------------ | -------------------------------------------- | ---- |
+| [01-terminology.md](./01-terminology.md)         | 术语定义                                     | 草案 |
+| [02-architecture.md](./02-architecture.md)       | 分层、peer、帧格式、连接生命周期             | 草案 |
+| [03-message-model.md](./03-message-model.md)     | 消息信封、ID、序号、幂等、生命周期           | 草案 |
+| [04-content-types.md](./04-content-types.md)     | 内容根类型、标准派生类型、降级规则           | 草案 |
+| [05-control.md](./05-control.md)                 | `control` 根、标准控制操作、瞬时/状态语义    | 草案 |
+| [06-extension-types.md](./06-extension-types.md) | 扩展类型命名空间、JSON Schema、哈希计算      | 草案 |
+| [07-capabilities.md](./07-capabilities.md)       | 握手中的能力协商、非对称能力、群聊能力       | 草案 |
+| [08-binding-tcp.md](./08-binding-tcp.md)         | 裸 TCP 规范绑定                              | 草案 |
+| [09-binding-ws-http.md](./09-binding-ws-http.md) | WebSocket / HTTP 兼容绑定                    | 草案 |
+| [10-security.md](./10-security.md)               | 机密性、E2EE 信封、ML-KEM 路线               | 草案 |
+| [11-identity.md](./11-identity.md)               | 身份=公钥、认证、设备证书、展示元数据        | 草案 |
+| [12-local-agent.md](./12-local-agent.md)         | 本地代理（IPC/多租户）与服务端嵌入（库/FFI） | 草案 |
+| [conformance/](./conformance/README.md)          | 一致性测试向量                               | 草案 |
 
 ## 设计原则
 
@@ -42,3 +43,4 @@ ChatProtocol 是一套语言无关、传输无关的聊天语义协议，用于�
 3. **控制与内容分离**：内容消息承载用户内容；`control` 消息承载状态变更与协议操作。
 4. **协议不定义管理权限**：任何越权判断（撤回他人消息、禁言、踢人）由服务端依据身份裁决，协议只负责传输意图。
 5. **传输无关**：同一份帧可跑在裸 TCP、WebSocket、HTTP 上；语义不随绑定变化。
+6. **承载不对称**：客户端以本地代理进程（IPC）保护身份、密钥与个人数据；服务端以嵌入库（进程内调用）获取吞吐。二者共享同一份线协议，但 embedding 方式不同，见 [12](./12-local-agent.md)。
