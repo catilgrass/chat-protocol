@@ -60,6 +60,21 @@ public sealed class MessageStore
     }
 
     /// <summary>
+    /// Replaces all in-memory state with previously persisted conversations. Used by durable
+    /// hosts to restore after a restart; <paramref name="conversations"/> already carries the
+    /// stored <c>seq</c> values, so no re-sequencing happens here.
+    /// </summary>
+    public void Restore(IEnumerable<ConversationState> conversations)
+    {
+        lock (_gate)
+        {
+            _conversations.Clear();
+            foreach (var conversation in conversations)
+                _conversations[conversation.Conv] = conversation;
+        }
+    }
+
+    /// <summary>
     /// Stores a message. Returns the ack the sender must receive. Re-submitting the same
     /// <c>id</c> MUST NOT create a second message and MUST return the original seq (§3.3).
     /// </summary>

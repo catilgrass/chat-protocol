@@ -104,8 +104,10 @@ public sealed class HybridSigner : IDisposable
             if (signature.Length != HybridSignatureSize) return false;
             return mlDsa.VerifyData(message, signature[Ed25519SignatureSize..], ReadOnlySpan<byte>.Empty);
         }
-        catch (CryptographicException)
+        catch (Exception ex) when (ex is CryptographicException or PlatformNotSupportedException)
         {
+            // ML-DSA is not available on every runtime/OS (e.g. some Windows builds). Treat an
+            // unavailable algorithm as a failed verification instead of crashing the server.
             return false;
         }
     }

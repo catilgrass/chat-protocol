@@ -146,7 +146,7 @@ public sealed class TestServer : IAsyncDisposable
 {
     private readonly ServerOptions _options;
     private readonly Action<string>? _log;
-    private readonly MessageStore _store = new();
+    private readonly MessageStore _store;
     private readonly ConcurrentDictionary<string, Session> _sessions = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, JsonObject> _prekeyBundles = new(StringComparer.Ordinal);
     private readonly List<TcpListener> _listeners = [];
@@ -154,10 +154,11 @@ public sealed class TestServer : IAsyncDisposable
     private readonly List<Task> _loops = [];
     private int _sessionCounter;
 
-    private TestServer(ServerOptions options, Action<string>? log)
+    private TestServer(ServerOptions options, Action<string>? log, MessageStore store)
     {
         _options = options;
         _log = log;
+        _store = store;
     }
 
     public IReadOnlyList<Endpoint> Endpoints { get; private set; } = [];
@@ -168,9 +169,12 @@ public sealed class TestServer : IAsyncDisposable
 
     // ------------------------------------------------------------------ lifecycle
 
-    public static TestServer Start(ServerOptions options, Action<string>? log = null)
+    public static TestServer Start(ServerOptions options, Action<string>? log = null) =>
+        Start(options, log, new MessageStore());
+
+    public static TestServer Start(ServerOptions options, Action<string>? log, MessageStore store)
     {
-        var server = new TestServer(options, log);
+        var server = new TestServer(options, log, store);
         server.Bind();
         return server;
     }
