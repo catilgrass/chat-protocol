@@ -103,6 +103,8 @@
 - 接收方收到 `effective` 之外的派生类型时，MUST 按 `root` 降级（因为根类型永远被支持）。
 - 根类型永远在 `effective` 中，协商不能关闭根类型。
 
+> **实现参考（ROLA，MIT）**：`modules/protocol/src/capability.rs` 的 `Supported` / `Chosen` / `select` 即本节建议的对称选择（`protocol = min`，每个 API 取双方共有且 ≤ 协议的最高版本，`select(a,b) == select(b,a)`），可直接照搬。详见 [13.3](./13-reuse-rola.md)。
+
 ## 7.4 机密性
 
 本版本仅定义两个取值：

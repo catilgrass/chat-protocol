@@ -189,6 +189,8 @@
 
 ## 11.8 与其它文档的衔接
 
+> **实现参考（ROLA，MIT）**：account = 私钥文件、身份靠公钥的模型对应 `modules/auth/src/account.rs`、`member.rs`；密钥定位与规则见 `modules/auth/src/locate.rs`、`rule.rs`。详见 [13.3](./13-reuse-rola.md)。
+
 - [02](./02-architecture.md)：`welcome` 的 `user.id` 改为 `actor`；`hello` 携带 `auth`。
 - [03](./03-message-model.md)：`from` 为 `actor`；新增可选 `from_device`。
 - [05](./05-control.md)：资料更新为 control 操作。

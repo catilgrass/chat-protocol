@@ -39,6 +39,8 @@ graph TD
 - 载荷编码规范为 JSON；规范化仅在需要哈希/签名的场景（类型 hash、未来的 E2EE）使用 JCS。普通传输 SHOULD NOT 做规范化。
 - 编码协商：将来可协商 CBOR 等编码（通过 `capabilities.encodings`），本版本仅规定 JSON。
 
+> **实现参考（ROLA，MIT）**：帧读写可直接复用 `modules/protocol/src/frame.rs`（`u32 BE 长度 + 字节`、`MAX_FRAME = 16 MiB`、`write_frame(parts)` 零拷贝、`read_frame_into`）。详见 [13](./13-reuse-rola.md)。
+
 ## 2.4 帧种类
 
 帧载荷的顶层对象带 `v`（协议主版本，整数）与 `kind`。

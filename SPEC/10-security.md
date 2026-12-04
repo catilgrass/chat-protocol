@@ -40,6 +40,8 @@
 
 身份、绝对名称（公钥）与设备证书的完整定义见 [11-identity.md](./11-identity.md)。本节仅描述与加密相关的密钥使用。
 
+> **实现参考（ROLA，MIT）**：账户/成员/密钥模型见 `modules/auth/src/account.rs`、`member.rs`、`key.rs`；签名握手与 `SecureStream` 见 `modules/auth/src/channel.rs`（需替换为混合 PQ 套件）。详见 [13.3](./13-reuse-rola.md)。
+
 ### 主体
 
 - 每个 actor（用户）有长期**身份密钥**；每台设备有**设备密钥**。协议以 `device` 标识设备。

@@ -34,6 +34,7 @@ ChatProtocol 是一套语言无关、传输无关的聊天语义协议，用于�
 | [10-security.md](./10-security.md)               | 机密性、E2EE 信封、ML-KEM 路线               | 草案 |
 | [11-identity.md](./11-identity.md)               | 身份=公钥、认证、设备证书、展示元数据        | 草案 |
 | [12-local-agent.md](./12-local-agent.md)         | 本地代理（IPC/多租户）与服务端嵌入（库/FFI） | 草案 |
+| [13-reuse-rola.md](./13-reuse-rola.md)           | 可复用的 ROLA 现有实现（相对路径对照）       | 草案 |
 | [conformance/](./conformance/README.md)          | 一致性测试向量                               | 草案 |
 
 ## 设计原则

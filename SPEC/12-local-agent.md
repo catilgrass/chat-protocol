@@ -43,7 +43,13 @@ graph LR
 Agent 在绑定成功后 MAY 写入 **agent 描述文件**（同目录 `agent.json`），退出时删除：
 
 ```json
-{ "v": 1, "endpoint": "...", "pid": 12345, "protocol": 1, "started_at": 1730000000000 }
+{
+  "v": 1,
+  "endpoint": "...",
+  "pid": 12345,
+  "protocol": 1,
+  "started_at": 1730000000000
+}
 ```
 
 客户端可以据此发现端点；也 MAY 直接按固定规则连接而不读该文件。
@@ -54,6 +60,8 @@ Agent 在绑定成功后 MAY 写入 **agent 描述文件**（同目录 `agent.js
   `u32 大端长度 + UTF-8 JSON`。
 - 不启用 TLS（进程间）；安全依赖 OS 文件权限 + 令牌 + 对端凭据（见 12.6）。
 - `limits.max_frame_bytes` / `max_body_bytes` 由 Agent 在 `welcome` 中给出。
+
+> **实现参考（ROLA，MIT）**：stdin/stdout 承载可照 `modules/daemon/src/transport.rs`（地址决定 TCP 或 spawn 子进程走 stdio，上层只见 `Box<dyn Socket>`）；帧读写见 `modules/protocol/src/frame.rs`。详见 [13.3](./13-reuse-rola.md)。
 
 ## 12.5 握手
 
@@ -71,7 +79,7 @@ Agent 在绑定成功后 MAY 写入 **agent 描述文件**（同目录 `agent.js
   },
   "token": "<本地令牌>",
   "accounts": ["ad1_9f3c..."],
-  "capabilities": { /* 该租户支持的类型/特性 */ },
+  "capabilities": {/* 该租户支持的类型/特性 */},
   "resume": { "session": "…", "cursors": { "c_1": 42 } }
 }
 ```
@@ -87,7 +95,7 @@ Agent 在绑定成功后 MAY 写入 **agent 描述文件**（同目录 `agent.js
   "grants": [
     { "account": "ad1_9f3c...", "scopes": ["read", "send", "control"] }
   ],
-  "capabilities": { /* 生效能力 */ },
+  "capabilities": {/* 生效能力 */},
   "limits": { "max_frame_bytes": 16777216, "max_body_bytes": 65536 }
 }
 ```
@@ -119,12 +127,12 @@ Agent 在绑定成功后 MAY 写入 **agent 描述文件**（同目录 `agent.js
 ```
 
 - **scopes**（最小集合）：
-  | scope | 含义 |
-  |---|---|
-  | `read` | 接收并解密该账户的消息 |
-  | `send` | 以该账户发送消息 / 控制操作 |
-  | `control` | 修改已读、输入中、撤回等状态 |
-  | `manage` | 变更授权、增删设备（高级，MAY 拒绝） |
+  | scope     | 含义                                 |
+  | --------- | ------------------------------------ |
+  | `read`    | 接收并解密该账户的消息               |
+  | `send`    | 以该账户发送消息 / 控制操作          |
+  | `control` | 修改已读、输入中、撤回等状态         |
+  | `manage`  | 变更授权、增删设备（高级，MAY 拒绝） |
 - **密钥永不跨 IPC**：Agent MUST NOT 把私钥、预密钥、会话密钥交给 tenant；只提供服务。
 - 隔离要求：路由、订阅、日志、持久化 MUST 按 tenant/account 分命名空间，tenant A MUST NOT 观察到 tenant B 的任何消息或元数据。
 
@@ -168,6 +176,8 @@ Agent MUST 是“无 UI、只认帧”的组件，攻击面尽量小。
 ### FFI / C ABI 指导
 
 当宿主不是库的原生语言（如 C# 库被 C/Rust/Go 调用，或反之）：
+
+> **实现参考（ROLA，MIT）**：`app/ffi/`、`utils/lazyffi/`、`utils/lazyffi-core/`、`utils/lazyffi-macros/` 提供现成的 `cdylib + staticlib` + `#[lazyffi]` 导出 + 自动生成 C 头；`modules/rola-sharp/` 展示了自动生成 `[DllImport]` 面 + 手写 OOP 包装的 C# 用法。可直接搬用。详见 [13.3](./13-reuse-rola.md)。
 
 - 导出 **opaque handle**，而非暴露内部结构；
 - 导出 `abi_version()`；
