@@ -5,12 +5,12 @@
 
 ## 与测试服务端的区别
 
-| | `dotnet-testclient serve` | 本后端 |
-|---|---|---|
-| 定位 | 一致性/联调测试 | 长期运行的正式后端 |
-| 存储 | 纯内存，重启即空 | JSON 快照，重启恢复 |
-| 配置 | 命令行 | appsettings.json + 环境变量 + 命令行 |
-| 退出 | — | 捕获 Ctrl+C/SIGTERM，退出前落盘 |
+|      | `dotnet-testclient serve` | 本后端                               |
+| ---- | ------------------------- | ------------------------------------ |
+| 定位 | 一致性/联调测试           | 长期运行的正式后端                   |
+| 存储 | 纯内存，重启即空          | JSON 快照，重启恢复                  |
+| 配置 | 命令行                    | appsettings.json + 环境变量 + 命令行 |
+| 退出 | —                         | 捕获 Ctrl+C/SIGTERM，退出前落盘      |
 
 ## 运行
 
@@ -90,12 +90,13 @@ ChatServer/
   Program.cs          宿主：加载配置、恢复快照、起服务、自动落盘、优雅退出
   ServerConfig.cs     配置加载（文件/环境变量/命令行）
   SnapshotStore.cs    JSON 快照读写
-  ChatServer.csproj   ProjectReference 到 dotnet-testclient 的协议引擎
+  ChatServer.csproj   ProjectReference 到 ChatProto.Core + ChatProto.Server（不引用 Client）
 ```
 
 ## 说明
 
-- 本后端复用 `ChatProtoTestClient` 项目作为协议库；共享代码的注入点只有
-  `MessageStore.Restore` 与 `TestServer.Start(options, log, store)` 两个新增重载。
+- 本后端只引用 `ChatProto.Core`（协议/编解码/加密/绑定）与 `ChatProto.Server`（服务端引擎），
+  **完全不引用 `ChatProto.Client`**，客户端与服务端之间没有任何相互引用。
+- 共享代码的注入点只有 `MessageStore.Restore` 与 `TestServer.Start(options, log, store)` 两个新增重载。
 - 当运行时不支持 ML-DSA 时，混合身份验签会**安全地失败**（返回 false），不会让服务端崩溃；
   需要完整混合身份时请在支持 ML-DSA 的运行时上运行。

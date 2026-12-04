@@ -20,4 +20,20 @@
     <EmbeddedResource Include="Assets\*.json" />
   </ItemGroup>
 
+  <!-- Client/server/core live in their own assemblies now, so this CLI never compiles them twice. -->
+  <ItemGroup>
+    <Compile Remove="Bindings/**/*.cs" />
+    <Compile Remove="Client/**/*.cs" />
+    <Compile Remove="Crypto/**/*.cs" />
+    <Compile Remove="Json/**/*.cs" />
+    <Compile Remove="Protocol/**/*.cs" />
+    <Compile Remove="Server/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../ChatProto.Core/ChatProto.Core.csproj" />
+    <ProjectReference Include="../ChatProto.Client/ChatProto.Client.csproj" />
+    <ProjectReference Include="../ChatProto.Server/ChatProto.Server.csproj" />
+  </ItemGroup>
+
 </Project>

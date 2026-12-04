@@ -3,7 +3,7 @@ namespace ChatProto.Cli;
 /// <summary>Command dispatch.</summary>
 public static class CliRunner
 {
-    public const string Version = "1.0.0";
+    public const string Version = ChatProto.Protocol.ProtocolInfo.ClientVersion;
 
     public static int Run(string[] argv)
     {

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Shared protocol core: framing, JSON/JCS, message/type model, capabilities, crypto and
+    transport bindings. Depends on neither the client nor the server.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ChatProto.Core</AssemblyName>
+    <RootNamespace>ChatProto</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../ChatProtoTestClient/Json/**/*.cs" />
+    <Compile Include="../ChatProtoTestClient/Protocol/**/*.cs" />
+    <Compile Include="../ChatProtoTestClient/Crypto/**/*.cs" />
+    <Compile Include="../ChatProtoTestClient/Bindings/**/*.cs" />
+  </ItemGroup>
+
+</Project>

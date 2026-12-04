@@ -15,7 +15,7 @@ public sealed class ClientOptions
     public required Endpoint Endpoint { get; init; }
     public string Conv { get; set; } = "general";
     public string ClientName { get; set; } = "chatproto-testclient";
-    public string ClientVersion { get; set; } = Cli.CliRunner.Version;
+    public string ClientVersion { get; set; } = ChatProto.Protocol.ProtocolInfo.ClientVersion;
 
     public bool Insecure { get; set; }
     public bool Trace { get; set; }

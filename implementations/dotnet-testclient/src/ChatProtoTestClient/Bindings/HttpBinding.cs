@@ -45,7 +45,7 @@ public sealed class HttpBinding(Endpoint endpoint, bool insecure, TimeSpan? requ
             BaseAddress = new Uri($"{endpoint.Scheme}://{endpoint.Authority}"),
             Timeout = Timeout.InfiniteTimeSpan
         };
-        _http.DefaultRequestHeaders.Add("User-Agent", $"chatproto/{Cli.CliRunner.Version}");
+        _http.DefaultRequestHeaders.Add("User-Agent", $"{ProtocolInfo.AppName}/{ProtocolInfo.ClientVersion}");
 
         _pollCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         _pollTask = Task.Run(() => PollLoopAsync(_pollCts.Token), CancellationToken.None);

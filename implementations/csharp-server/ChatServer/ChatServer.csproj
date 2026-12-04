@@ -14,8 +14,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Reuse the tested protocol engine (framing, capabilities, control, identities, bindings). -->
-    <ProjectReference Include="..\..\dotnet-testclient\src\ChatProtoTestClient\ChatProtoTestClient.csproj" />
+    <!-- Server engine + shared protocol core only. This never references the client. -->
+    <ProjectReference
+            Include="..\..\dotnet-testclient\src\ChatProto.Core\ChatProto.Core.csproj"
+        />
+    <ProjectReference
+            Include="..\..\dotnet-testclient\src\ChatProto.Server\ChatProto.Server.csproj"
+        />
   </ItemGroup>
 
   <ItemGroup>
